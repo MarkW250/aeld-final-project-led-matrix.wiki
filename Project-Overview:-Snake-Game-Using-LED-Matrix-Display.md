@@ -28,7 +28,7 @@ A stretch goal would be to add sound with a simple buzzer.
 
 This project is based on a private project I am working on that demonstrates an architecture of a simple project that can run on different hardware platforms, from baremetal microcontroller, to a laptop, to a single-board computer like a raspberry pi.
 
-![Software Diagra](https://github.com/MarkW250/snake-matrix/blob/main/architecture/hardware_block_diagram.drawio.svg)
+![Software Diagra](https://github.com/MarkW250/snake-matrix/blob/main/architecture/software_architecture_peripherals.drawio.svg)
 
 The software diagram is a bit convoluted, but the idea is that there are three main possible configurations here:
 1. Building the game for "dev host" (that is, on a PC running mainline Linux). 
