@@ -1,36 +1,44 @@
 # Overview
 
-TBD: Add your project overview, including goals and motivation. Include at least one block diagram showing all hardware components and interactions.
-
 This is my submission project for the "[Advanced Embedded Linux Development](https://www.coursera.org/specializations/advanced-embedded-linux-development)" specialization by Daniel Walkes hosted on Coursera.
 
 The project is called "**Snake Matrix**". 
 
 ## Background and Motivation
 
-Coming from an bare-metal embedded background, I am most interested in learning how a high level operating system like Linux interacts with the micro-processor's external peripherals, from the very bottom (kernel and device driver) to the user space applications.
+Coming from a bare-metal embedded background, I am most interested in learning how a high level operating system like Linux interacts with the micro-processor's external peripherals, from the very bottom (kernel and device driver) to the user space applications.
 
-The AELD course so far has already provided much insight into this. From the course, we know how to build a Linux distribution, how to make a device driver, and how the device driver can be loaded and how to interact with it from system calls.
+The AELD course so far has already provided much insight into this. From the course, we know how to build a Linux distribution, how to make a device driver, and how the device driver can be loaded and how to interact with it from user space using system calls.
 
-What I still want to learn by doing this project is: How to interact with external peripherals.
+What I still want to learn by doing this project is: How to interact with external peripherals in a device driver.
 
 ## Project Description
 
 The project is going to be to drive an LED matrix display and read 4 buttons and play the classic "[Snake Game](https://en.wikipedia.org/wiki/Snake_(video_game_genre))".
 
-An LED matrix display is a display made up of a grid of LED's. This project will use a basic one that is around 8x8 (can be more or less).
+An LED matrix display is a display made up of a grid of LED's. This project will use a basic one that consists of around 8x8 "pixels". 
 
 A stretch goal would be to add sound with a simple buzzer.
 
 ## Hardware Diagram
 
-**TO BE ADDED!**
+![Hardware Diagram](https://github.com/MarkW250/snake-matrix/blob/main/architecture/hardware_block_diagram.drawio.svg)
 
 ## Initial Software Architecture
 
 This project is based on a private project I am working on that demonstrates an architecture of a simple project that can run on different hardware platforms, from baremetal microcontroller, to a laptop, to a single-board computer like a raspberry pi.
 
-**TO BE ADDED!**
+![Software Diagra](https://github.com/MarkW250/snake-matrix/blob/main/architecture/hardware_block_diagram.drawio.svg)
+
+The software diagram is a bit convoluted, but the idea is that there are three main possible configurations here:
+1. Building the game for "dev host" (that is, on a PC running mainline Linux). 
+    - This will include the "Frame" component and web-server components.
+    - This will emulate the display and buttons through a locally hosted web application. It can also be extended to use UART for commands (e.g. the game itself can run on a target, but the buttons and display are "hosted" by the PC, or even vice versa).
+2. Building for Raspberry Pi.
+    - This is the main target for this project. It will use the same GPIO/SPI/PWM interface as one would for the micro-controller build, but it would use the raspberry pi devices in its implementation.
+3. Building for an STM32 micro-controller.
+    - This implements will implement the GPIO in a more "raw" and direct manner, as one traditionally does on a micro-controller.
+    - This is out of the scope of the AELD project, but included in the architecture as it will be a part of a demonstrator for my own personal use.
 
 ## Project Goals
 
@@ -47,6 +55,10 @@ This project is based on a private project I am working on that demonstrates an 
 # Target Build System
 
 Yocto will be used as the build system for building the distribution.
+
+CMake will be used for the application (this is what I have experience in).
+
+The device driver may use make or CMake.
 
 # Hardware Platform
 
@@ -70,11 +82,11 @@ NA.
 
 # Source Code Organization
 
-TBD: Modify the content below:
+Yocto Repository will be hosted [here](https://github.com/MarkW250/aeld-final-project-led-matrix)
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+The main game logic and application code will be hosted in in a repository [here](https://github.com/MarkW250/snake-matrix)
 
-ApplicationX code will be hosted in in a repository at [TBD]
+The device driver for the GPIO (and potentially PWM and SPI) will be [here](https://github.com/MarkW250/raspberry-pi-gpio-device-driver)
 
 We request X additional repositories for application Y and Z.
 
