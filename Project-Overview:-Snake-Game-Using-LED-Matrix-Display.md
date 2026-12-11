@@ -70,7 +70,14 @@ At the moment, other than Linux and Yocto (and Raspberry Pi 5 related source for
 
 # Previously Discussed Content
 
-The components and device drivers developed in the course will not be used directly, but will server as examples and potentially starting points for new components and device drivers.
+The components and device drivers developed in the course will not be used directly, but will serve as examples for new components and device drivers. 
+
+I will be using the concepts discussed in the course:
+
+- Using Yocto
+- Device driver development
+- Loading device drivers in startup
+- Developing and launching a daemon application on startup
 
 # New Content
 
