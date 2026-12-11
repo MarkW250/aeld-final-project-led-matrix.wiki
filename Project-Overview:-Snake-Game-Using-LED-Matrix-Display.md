@@ -62,7 +62,7 @@ The device driver may use make or CMake.
 
 # Hardware Platform
 
-Raspberry Pi 5 will be used.
+Raspberry Pi 5 will be used, which is a [supported platform](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Build-basic-YOCTO-image-for-RaspberryPi) in the assignment wiki.
 
 # Open Source Projects Used
 
