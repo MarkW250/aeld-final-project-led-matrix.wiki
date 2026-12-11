@@ -88,8 +88,6 @@ The main game logic and application code will be hosted in in a repository [here
 
 The device driver for the GPIO (and potentially PWM and SPI) will be [here](https://github.com/MarkW250/raspberry-pi-gpio-device-driver)
 
-We request X additional repositories for application Y and Z.
-
 # Schedule Page
 
 The schedule page can be found [here](https://github.com/users/MarkW250/projects/2/views/1?groupedBy%5BcolumnId%5D=459003162).
