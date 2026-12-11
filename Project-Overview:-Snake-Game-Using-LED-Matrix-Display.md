@@ -92,4 +92,4 @@ We request X additional repositories for application Y and Z.
 
 # Schedule Page
 
-TBD: Include link to shared schedule wiki page below.
+The schedule page can be found [here](https://github.com/users/MarkW250/projects/2/views/1?groupedBy%5BcolumnId%5D=459003162).
